@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interactive Student Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #eef2f7;
+            color: #222;
+            transition: 0.3s;
+        }
+
+        /* FLEXBOX NAVBAR */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #172e63;
+            color: white;
+            padding: 15px 25px;
+        }
+
+        .menu {
+            display: flex;
+            gap: 20px;
+        }
+
+        .menu a {
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .menu a:hover {
+            color: yellow;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+
+        /* SEARCH */
+        .search {
+            padding: 20px;
+            text-align: center;
+        }
+
+        input {
+            padding: 12px;
+            width: 60%;
+            max-width: 350px;
+            border: 1px solid gray;
+            border-radius: 5px;
+        }
+
+        /* CSS GRID */
+        .container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 20px;
+        }
+
+        /* CARDS */
+        .card {
+            background: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 3px 8px #aaa;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 6px 15px #777;
+        }
+
+        .card h2 {
+            color: #172e63;
+        }
+
+        .card button {
+            background: #172e63;
+            color: white;
+        }
+
+        .card button:hover {
+            background: #4169a1;
+        }
+
+        /* DARK MODE */
+        .dark {
+            background: #1b1b1b;
+            color: white;
+        }
+
+        .dark .card {
+            background: #333;
+            color: white;
+        }
+
+        .dark .card h2 {
+            color: #8db8ff;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width: 700px) {
+            .container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 450px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        #message {
+            text-align: center;
+            font-weight: bold;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- FLEXBOX NAVBAR -->
+    <div class="navbar">
+
+        <h2>GPREC College</h2>
+
+        <div class="menu">
+            <a onclick="showMessage('Welcome to Home!')">Home</a>
+            <a onclick="showMessage('About GPREC College')">About</a>
+            <a onclick="showMessage('Explore our Courses')">Courses</a>
+            <a onclick="showMessage('Contact College')">Contact</a>
+        </div>
+
+        <button onclick="darkMode()">🌙 Theme</button>
+
+    </div>
+
+    <h1 style="text-align:center;">Student Dashboard</h1>
+
+    <!-- SEARCH BOX -->
+    <div class="search">
+        <input type="text" id="search"
+        placeholder="Search dashboard..."
+        onkeyup="searchCards()">
+    </div>
+
+    <!-- CSS GRID -->
+    <div class="container" id="cards">
+
+        <div class="card">
+            <h2>👨‍🎓 Student</h2>
+            <p>Rahul Kumar</p>
+            <p>Roll No: 101</p>
+            <button onclick="showMessage('Student Details Opened')">
+                View Details
+            </button>
+        </div>
+
+        <div class="card">
+            <h2>💻 Department</h2>
+            <p>Computer Science</p>
+            <p>B.Tech CSE</p>
+            <button onclick="showMessage('CSE Department Selected')">
+                Explore
+            </button>
+        </div>
+
+        <div class="card">
+            <h2>📊 Attendance</h2>
+            <p>90%</p>
+            <p>Overall Attendance</p>
+            <button onclick="showMessage('Attendance Details Opened')">
+                View
+            </button>
+        </div>
+
+        <div class="card">
+            <h2>📚 Results</h2>
+            <p>8.5 CGPA</p>
+            <p>Current Semester</p>
+            <button onclick="showMessage('Results Opened')">
+                Check Results
+            </button>
+        </div>
+
+        <div class="card">
+            <h2>📖 Library</h2>
+            <p>5 Books</p>
+            <p>Books Borrowed</p>
+            <button onclick="showMessage('Library Details Opened')">
+                View Books
+            </button>
+        </div>
+
+        <div class="card">
+            <h2>🎉 Events</h2>
+            <p>Tech Fest</p>
+            <p>Upcoming Event</p>
+            <button onclick="showMessage('Upcoming Events Opened')">
+                Explore Events
+            </button>
+        </div>
+
+    </div>
+
+    <p id="message"></p>
+
+    <script>
+
+        function showMessage(msg) {
+            document.getElementById("message").innerHTML = msg;
+        }
+
+        function darkMode() {
+            document.body.classList.toggle("dark");
+        }
+
+        function searchCards() {
+
+            let input = document.getElementById("search")
+                .value.toLowerCase();
+
+            let cards = document.getElementsByClassName("card");
+
+            for(let i = 0; i < cards.length; i++) {
+
+                let text = cards[i].innerText.toLowerCase();
+
+                if(text.includes(input)) {
+                    cards[i].style.display = "";
+                }
+                else {
+                    cards[i].style.display = "none";
+                }
+            }
+        }
+
+    </script>
+
+</body>
+</html>
