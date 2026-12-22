@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Grid and Flexbox</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background-color: #f2f2f2;
+        }
+
+        /* Flexbox Navigation */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: navy;
+            color: white;
+            padding: 15px 30px;
+        }
+
+        .menu {
+            display: flex;
+            gap: 25px;
+        }
+
+        /* Grid Layout */
+        .container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 25px;
+        }
+
+        /* Grid Cards */
+        .card {
+            background-color: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px gray;
+        }
+
+        /* Flexbox inside cards */
+        .card-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h2 {
+            color: navy;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <h2>GPREC College</h2>
+
+        <div class="menu">
+            <span>Home</span>
+            <span>About</span>
+            <span>Courses</span>
+            <span>Contact</span>
+        </div>
+    </div>
+
+    <h1 style="text-align:center;">Student Dashboard</h1>
+
+    <div class="container">
+
+        <div class="card">
+            <h2>Student</h2>
+            <div class="card-content">
+                <span>👨‍🎓</span>
+                <p>Rahul Kumar</p>
+            </div>
+            <p>Roll No: 101</p>
+        </div>
+
+        <div class="card">
+            <h2>Department</h2>
+            <div class="card-content">
+                <span>💻</span>
+                <p>Computer Science</p>
+            </div>
+            <p>B.Tech CSE</p>
+        </div>
+
+        <div class="card">
+            <h2>Attendance</h2>
+            <div class="card-content">
+                <span>📊</span>
+                <p>90%</p>
+            </div>
+            <p>Overall Attendance</p>
+        </div>
+
+        <div class="card">
+            <h2>Results</h2>
+            <div class="card-content">
+                <span>📚</span>
+                <p>8.5 CGPA</p>
+            </div>
+            <p>Current Semester</p>
+        </div>
+
+        <div class="card">
+            <h2>Library</h2>
+            <div class="card-content">
+                <span>📖</span>
+                <p>5 Books</p>
+            </div>
+            <p>Books Borrowed</p>
+        </div>
+
+        <div class="card">
+            <h2>Events</h2>
+            <div class="card-content">
+                <span>🎉</span>
+                <p>Tech Fest</p>
+            </div>
+            <p>Upcoming Event</p>
+        </div>
+
+    </div>
+
+</body>
+</html>
